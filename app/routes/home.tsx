@@ -1,13 +1,22 @@
 import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
+import Header from "../components/Header";
+import TaskList from "../components/TaskList";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
+    { title: "Мои задачи" },
+    {
+      name: "description",
+      content: "Сравнение Vite + React Router и Next.js + Turbopack",
+    },
   ];
 }
 
 export default function Home() {
-  return <Welcome />;
+  return (
+    <div className="min-h-screen">
+      <Header />
+      <TaskList />
+    </div>
+  );
 }
